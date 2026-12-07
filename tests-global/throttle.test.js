@@ -18,19 +18,19 @@ test('throttle', async () => {
     expect(err.error).toBeUndefined()
     expect(err.status).toBe(401)
     //expect(err.body).toContain(`likely due to invalid credentials`)
-    expect(err.body).toContain(`Mauvais identifiant / mot de passe.`)
+    expect(err.body).toContain(`La tentative d'authentification a échoué, probablement en raison d'informations d'identification non valides.`)
     await helpers.waitSeconds(1)
 
     err = await invalid_login('second')
     expect(err.status).toBe(423)
     //expect(err.body).toContain(`You've entered the wrong password for the user too many times. You've been throttled`) // You've been throttled
-    expect(err.body).toContain(`Vous avez saisi un mauvais mot de passe trop de fois de suite. Vous avez été rejeté.`) // You've been throttled
+    expect(err.body).toContain(`Vous avez saisi trop de fois un mot de passe erroné pour cet utilisateur. Vos tentatives de connexion sont temporairement limitées.`) // You've been throttled
 
     // même avec le bon mot de passe, on a tjs une erreur :
     err = await invalid_login(conf.user.password)
     expect(err.status).toBe(423)
     //expect(err.body).toContain(`You've entered the wrong password for the user too many times. You've been throttled`) // You've been throttled
-    expect(err.body).toContain(`Vous avez saisi un mauvais mot de passe trop de fois de suite. Vous avez été rejeté.`) // You've been throttled
+    expect(err.body).toContain(`Vous avez saisi trop de fois un mot de passe erroné pour cet utilisateur. Vos tentatives de connexion sont temporairement limitées.`) // You've been throttled
 
     //console.log("waiting to be allowed again")
     await helpers.waitSeconds(3)
